@@ -7,6 +7,7 @@ pipeline {
     }
 
     stages {
+
         stage('SCM Synchronization') {
             steps {
                 echo 'Fetching source code from GitHub'
@@ -33,11 +34,21 @@ pipeline {
                 }
             }
         }
+
+        stage('SonarQube Analysis') {
+            steps {
+                echo 'Starting SonarQube analysis'
+
+                withSonarQubeEnv('SonarQube-Aviksha') {
+                    bat 'mvn sonar:sonar'
+                }
+            }
+        }
     }
 
     post {
         success {
-            echo 'CI Pipeline completed successfully!'
+            echo 'Build and SonarQube analysis completed!'
         }
 
         failure {
