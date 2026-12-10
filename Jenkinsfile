@@ -2,12 +2,11 @@ pipeline {
     agent any
 
     tools {
-        jdk 'JDK21'
+        jdk 'JDK25'
         maven 'Maven-3.10.2'
     }
 
     stages {
-
         stage('SCM Synchronization') {
             steps {
                 echo 'Fetching source code from GitHub'
