@@ -50,7 +50,10 @@ pipeline {
                 echo 'Checking SonarQube Quality Gate'
 
                 timeout(time: 10, unit: 'MINUTES') {
-                    waitForQualityGate(abortPipeline: true)
+                    waitForQualityGate(
+                        abortPipeline: true,
+                        webhookSecretId: 'sonarqube-webhook-secret-new'
+                    )
                 }
             }
         }
